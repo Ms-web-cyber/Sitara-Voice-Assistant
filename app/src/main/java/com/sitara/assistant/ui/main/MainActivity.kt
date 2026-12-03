@@ -72,27 +72,23 @@ class MainActivity : AppCompatActivity() {
         startAfterPermissions()
     }
 
+    // Only dangerous (runtime) permissions. SEND_SMS removed — SMS opens the
+    // system composer (ACTION_VIEW smsto:) which needs no permission; asking
+    // for it triggered the OEM "denied access to SMS" dialog on launch.
+    // Install-time (normal) perms like INTERNET/WAKE_LOCK are granted at
+    // install and must not be part of a runtime request batch.
     private val allPermissions = buildList {
         add(Manifest.permission.RECORD_AUDIO)
-        add(Manifest.permission.INTERNET)
         add(Manifest.permission.READ_CONTACTS)
         add(Manifest.permission.CALL_PHONE)
-        add(Manifest.permission.SEND_SMS)
         add(Manifest.permission.READ_PHONE_STATE)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             add(Manifest.permission.ANSWER_PHONE_CALLS)
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             add(Manifest.permission.POST_NOTIFICATIONS)
-            add(Manifest.permission.FOREGROUND_SERVICE_MICROPHONE)
-            add(Manifest.permission.FOREGROUND_SERVICE_PHONE_CALL)
-        } else {
-            add(Manifest.permission.FOREGROUND_SERVICE)
         }
         add(Manifest.permission.CAMERA)
-        add(Manifest.permission.VIBRATE)
-        add(Manifest.permission.WAKE_LOCK)
-        add(Manifest.permission.MODIFY_AUDIO_SETTINGS)
     }.toTypedArray()
 
     // ---------- Lifecycle ----------
@@ -438,18 +434,28 @@ class MainActivity : AppCompatActivity() {
     // ---------- STT (for call decisions + fallback) ----------
 
     private fun startStt() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+            != PackageManager.PERMISSION_GRANTED) {
+            permissionLauncher.launch(arrayOf(Manifest.permission.RECORD_AUDIO))
+            statusText.text = "Mic permission allow karo — phir tap karo"
+            return
+        }
         if (!SpeechRecognizer.isRecognitionAvailable(this)) {
             statusText.text = "Speech recognition available nahi"
             return
         }
-        speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this).apply {
-            setRecognitionListener(recognitionListener)
-            startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
-                    RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN")
-                putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-            })
+        try {
+            speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this).apply {
+                setRecognitionListener(recognitionListener)
+                startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                        RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN")
+                    putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+                })
+            }
+        } catch (e: Exception) {
+            statusText.text = "Mic error: ${e.message}"
         }
     }
 

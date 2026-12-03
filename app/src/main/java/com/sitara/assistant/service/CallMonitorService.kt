@@ -83,9 +83,15 @@ class CallMonitorService : Service() {
                 }
             }
         }
+        // listen() throws SecurityException when READ_PHONE_STATE is denied —
+        // never let that kill the service (and the app process) on startup.
         @Suppress("DEPRECATION")
-        tm.listen(listener, PhoneStateListener.LISTEN_CALL_STATE)
-        phoneStateListener = listener
+        try {
+            tm.listen(listener, PhoneStateListener.LISTEN_CALL_STATE)
+            phoneStateListener = listener
+        } catch (e: Exception) {
+            android.util.Log.e("SITARA", "phone-state listen failed (READ_PHONE_STATE denied?): $e")
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int =
