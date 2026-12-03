@@ -20,3 +20,6 @@ captures/
 # Keystore / secrets
 *.jks
 *.keystore
+
+# Downloaded CI artifacts
+dist/

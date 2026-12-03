@@ -9,9 +9,21 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9.22-7F52FF?logo=kotlin&logoColor=white)](#)
 [![Min SDK](https://img.shields.io/badge/Min%20SDK-26-3DDC84?logo=android&logoColor=white)](#)
 [![Target SDK](https://img.shields.io/badge/Target%20SDK-34-3DDC84?logo=android&logoColor=white)](#)
+[![Build](https://github.com/Ms-web-cyber/Sitara-Voice-Assistant/actions/workflows/build.yml/badge.svg)](https://github.com/Ms-web-cyber/Sitara-Voice-Assistant/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/Ms-web-cyber/Sitara-Voice-Assistant?label=release&color=FF1744)](https://github.com/Ms-web-cyber/Sitara-Voice-Assistant/releases)
 [![License](https://img.shields.io/badge/License-MIT-blue)](#)
 
 </div>
+
+---
+
+## ⬇️ Download (APK)
+
+**[Latest Release → `SITARA-v1.0.0-debug.apk`](https://github.com/Ms-web-cyber/Sitara-Voice-Assistant/releases/latest)**
+
+Ya **Actions tab** se latest build artifact (`SITARA-debug-APK`) download karo — har `main` push par automatically naya APK build hota hai.
+
+> Install: APK download karo → "Install unknown apps" allow karo → install → Settings mein API key daalo.
 
 ---
 
@@ -236,10 +248,16 @@ Sitara/
 
 ## 🚀 Build
 
+### Option 1 — Ready APK (sabse aasan)
+**[Releases](https://github.com/Ms-web-cyber/Sitara-Voice-Assistant/releases/latest)** se APK download karo aur install karo. Har `main` push par **GitHub Actions** automatically naya APK build karta hai ([workflow](.github/workflows/build.yml)) — Actions tab se artifact bhi milega.
+
+### Option 2 — Apne se build (Android Studio)
 1. Is folder ko **Android Studio** (Hedgehog+) mein kholo
 2. Gradle sync hone do (wrapper: Gradle 8.4, AGP 8.3.2, Kotlin 1.9.22)
 3. Android 8.0+ (API 26) device par run karo
 4. Ya CLI se: `./gradlew assembleDebug` (wrapper missing ho to pehle `gradle wrapper`)
+
+**CI/CD:** `.github/workflows/build.yml` — JDK 17 + Gradle 8.4 se `assembleDebug` → APK artifact upload. Koi bhi push par build hota hai, aur failures Actions mein dikh jaate hain.
 
 ---
 
