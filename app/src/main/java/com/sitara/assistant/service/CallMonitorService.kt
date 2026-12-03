@@ -32,7 +32,14 @@ class CallMonitorService : Service() {
     override fun onCreate() {
         super.onCreate()
         createChannel()
-        startForeground(NOTIF_ID, buildNotification())
+        try {
+            startForeground(NOTIF_ID, buildNotification())
+        } catch (e: Exception) {
+            // FGS start failed (missing system prerequisite) — never crash the app process
+            android.util.Log.e("SITARA", "CallMonitorService FGS start failed: $e")
+            stopSelf()
+            return
+        }
 
         // SCREEN_ON/OFF are not delivered to manifest receivers on
         // Android 8+ — register the double-power-press receiver at runtime.

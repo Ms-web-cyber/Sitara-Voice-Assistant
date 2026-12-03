@@ -45,7 +45,26 @@ class SitaraOverlayService : Service() {
     private fun showOverlay() {
         if (overlayView != null) return
         createChannel()
-        startForeground(NOTIF_ID, buildNotification())
+        // FGS start can throw (Android 14 background-start / type restrictions)
+        try {
+            startForeground(NOTIF_ID, buildNotification())
+        } catch (e: Exception) {
+            android.util.Log.e("SITARA", "Overlay FGS start failed: $e")
+            stopSelf()
+            return
+        }
+
+        // TYPE_APPLICATION_OVERLAY requires the "Display over other apps" grant
+        if (!android.provider.Settings.canDrawOverlays(this)) {
+            android.widget.Toast.makeText(
+                this,
+                "SITARA: Please allow 'Display over other apps'",
+                android.widget.Toast.LENGTH_LONG
+            ).show()
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+            return
+        }
 
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
 
