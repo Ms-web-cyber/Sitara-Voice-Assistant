@@ -5,6 +5,7 @@ import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.location.LocationManager
 import android.net.Uri
@@ -226,7 +227,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             val cm = getApplication<Application>()
                 .getSystemService(Context.CAMERA_SERVICE) as CameraManager
             val cameraId = cm.cameraIdList.firstOrNull {
-                cm.getCameraInfo(it).hasFlashUnit
+                cm.getCameraCharacteristics(it)
+                    .get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
             } ?: return "Flash nahi mila"
             cm.setTorchMode(cameraId, on)
             if (on) "Torch on" else "Torch off"
