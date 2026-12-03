@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SITARA</string>
+    <string name="accessibility_description">SITARA uses this service to open and close apps, click elements and type on your behalf when you give a voice command.</string>
+    <string name="tap_to_speak">Tap karke bolo 💬</string>
+    <string name="long_press_to_stop">Long press to stop</string>
+    <string name="ai_companion">AI COMPANION</string>
+</resources>

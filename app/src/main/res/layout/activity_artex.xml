@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_main_gradient">
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="36dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="10dp"
+        android:gravity="center_vertical">
+
+        <ImageButton
+            android:id="@+id/backBtn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_pill"
+            android:src="@drawable/ic_close"
+            android:contentDescription="Back"
+            android:scaleType="fitCenter"
+            android:padding="9dp"
+            android:layout_marginEnd="10dp" />
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_shield"
+            android:contentDescription="ARTEX" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="9dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ARTEX"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.22"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="recon &amp; findings"
+                android:textColor="@color/text_hint"
+                android:fontFamily="monospace"
+                android:textSize="9sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/findingsCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 findings"
+            android:textColor="@color/artex_accent"
+            android:fontFamily="monospace"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Target input -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:gravity="center_vertical">
+
+        <EditText
+            android:id="@+id/targetInput"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_input_field"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint"
+            android:hint="target.com ya 192.168.1.1"
+            android:inputType="textUri"
+            android:paddingHorizontal="12dp"
+            android:textSize="14sp"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/scanBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="SCAN"
+            android:textColor="#FFFFFFFF"
+            android:fontFamily="monospace"
+            android:textStyle="bold"
+            android:background="@drawable/bg_save_button"
+            android:paddingHorizontal="18dp" />
+    </LinearLayout>
+
+    <!-- Progress -->
+    <TextView
+        android:id="@+id/progressText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="6dp"
+        android:text="Target daalo aur SCAN dabao"
+        android:textColor="@color/text_subtle"
+        android:fontFamily="monospace"
+        android:textSize="11sp" />
+
+    <ProgressBar
+        android:id="@+id/scanProgress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginTop="4dp"
+        android:max="100"
+        android:progress="0"
+        android:visibility="gone"
+        android:progressTint="@color/artex_accent"
+        android:backgroundTint="@color/border_soft" />
+
+    <!-- Tool chips -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:paddingTop="10dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp">
+
+            <Button
+                android:id="@+id/toolPortScan"
+                style="?android:attr/buttonBarButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="PORT SCAN"
+                android:textColor="@color/text_primary"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:background="@drawable/bg_pill"
+                android:paddingHorizontal="14dp"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/toolHttp"
+                style="?android:attr/buttonBarButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="HTTP PROBE"
+                android:textColor="@color/text_primary"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:background="@drawable/bg_pill"
+                android:paddingHorizontal="14dp"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/toolDns"
+                style="?android:attr/buttonBarButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="DNS ENUM"
+                android:textColor="@color/text_primary"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:background="@drawable/bg_pill"
+                android:paddingHorizontal="14dp"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/toolUdp"
+                style="?android:attr/buttonBarButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="UDP PROBE"
+                android:textColor="@color/text_primary"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:background="@drawable/bg_pill"
+                android:paddingHorizontal="14dp"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/clearBtn"
+                style="?android:attr/buttonBarButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="CLEAR"
+                android:textColor="@color/danger"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:background="@drawable/bg_pill"
+                android:paddingHorizontal="14dp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Findings list (evidence-bound) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/findingsList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="12dp"
+        android:clipToPadding="false" />
+</LinearLayout>

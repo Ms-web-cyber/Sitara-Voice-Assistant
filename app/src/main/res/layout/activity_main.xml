@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_gradient">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- TOP BAR: logo + actions -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="36dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/ic_shield"
+            android:contentDescription="SITARA" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.18"
+                android:textSize="17sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ai_companion"
+                android:textColor="@color/text_hint"
+                android:fontFamily="monospace"
+                android:textSize="9sp" />
+        </LinearLayout>
+
+        <!-- ARTEX button -->
+        <ImageButton
+            android:id="@+id/artexBtn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_pill"
+            android:src="@drawable/ic_shield"
+            android:contentDescription="ARTEX"
+            android:scaleType="fitCenter"
+            android:padding="8dp"
+            android:layout_marginEnd="8dp" />
+
+        <ImageButton
+            android:id="@+id/settingsBtn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_pill"
+            android:src="@drawable/ic_settings"
+            android:contentDescription="Settings"
+            android:scaleType="fitCenter"
+            android:padding="8dp" />
+    </LinearLayout>
+
+    <!-- CENTER: orb + waveform + status -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <com.sitara.assistant.ui.main.OrbAnimationView
+            android:id="@+id/orbView"
+            android:layout_width="230dp"
+            android:layout_height="230dp" />
+
+        <com.sitara.assistant.ui.main.WaveformView
+            android:id="@+id/waveformView"
+            android:layout_width="200dp"
+            android:layout_height="36dp"
+            android:layout_marginTop="6dp" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/tap_to_speak"
+            android:textColor="@color/text_subtle"
+            android:fontFamily="monospace"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- CHAT -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/chatRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:background="@android:color/transparent" />
+
+    <!-- BOTTOM: mic -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingBottom="18dp">
+
+        <ImageButton
+            android:id="@+id/micButton"
+            android:layout_width="68dp"
+            android:layout_height="68dp"
+            android:background="@drawable/bg_mic_fab"
+            android:src="@drawable/ic_mic_off"
+            android:contentDescription="Mic"
+            android:scaleType="fitCenter"
+            android:padding="17dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/long_press_to_stop"
+            android:textColor="@color/text_hint"
+            android:fontFamily="monospace"
+            android:textSize="10sp" />
+    </LinearLayout>
+    </LinearLayout>
+
+    <!-- RED OVERLAY (fades to 0.08 alpha when active) -->
+    <View
+        android:id="@+id/redOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/primary_red"
+        android:alpha="0"
+        android:clickable="false"
+        android:focusable="false" />
+</FrameLayout>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/severityBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="INFO"
+            android:textColor="#FF000000"
+            android:fontFamily="monospace"
+            android:textStyle="bold"
+            android:textSize="9sp"
+            android:background="@drawable/bg_pill"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp" />
+
+        <TextView
+            android:id="@+id/findingTool"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="tool"
+            android:textColor="@color/text_hint"
+            android:fontFamily="monospace"
+            android:textSize="10sp"
+            android:layout_marginStart="8dp"
+            android:gravity="end" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/findingTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_primary"
+        android:fontFamily="monospace"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:layout_marginTop="7dp" />
+
+    <TextView
+        android:id="@+id/findingDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_subtle"
+        android:textSize="12sp"
+        android:layout_marginTop="3dp" />
+
+    <TextView
+        android:id="@+id/findingEvidence"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_hint"
+        android:fontFamily="monospace"
+        android:textSize="10sp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_input_field"
+        android:padding="7dp" />
+</LinearLayout>

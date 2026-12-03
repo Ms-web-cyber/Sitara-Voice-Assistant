@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#FF07070C</color>
+    <color name="primary_red">#FFFF1744</color>
+    <color name="secondary_purple">#FFD500F9</color>
+    <color name="card_bg">#FF12121A</color>
+    <color name="pill_bg">#FF15151E</color>
+    <color name="border_soft">#FF26263A</color>
+    <color name="prime_card">#FF1A0000</color>
+    <color name="text_primary">#FFEDEDF2</color>
+    <color name="text_subtle">#FF8B8B9E</color>
+    <color name="text_hint">#FF5A5A6E</color>
+    <color name="success">#FF00E676</color>
+    <color name="danger">#FFFF1744</color>
+    <color name="warning">#FFFFB300</color>
+    <color name="info">#FF40C4FF</color>
+    <color name="grey_text">#FF888888</color>
+    <color name="mic_border">#FFFF6B81</color>
+    <color name="chat_user_bg">#FF22101A</color>
+    <color name="chat_sitara_bg">#FF16161F</color>
+    <color name="artex_accent">#FF6B34DB</color>
+</resources>
